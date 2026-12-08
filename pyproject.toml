@@ -1,0 +1,42 @@
+[project]
+name = "spotter"
+version = "0.1.0"
+description = "A tool-calling workout coach agent with an eval harness for safety, effectiveness and personalization"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.18",
+    "pydantic>=2.10",
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "httpx>=0.28",
+]
+
+[project.optional-dependencies]
+langfuse = ["langfuse>=5.3"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.8"]
+
+[project.scripts]
+spotter = "spotter.cli:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["spotter*"]
+
+[tool.setuptools.package-data]
+spotter = ["data/*.json", "data/*.md"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
